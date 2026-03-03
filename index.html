@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZIP Revenue Grouper</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <script type="module" crossorigin src="./assets/index-DBx997Tw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-yHVr_ZhZ.css">
+  </head>
+  <body>
+    <main class="page">
+      <h1>ZIP Revenue Grouper</h1>
+      <p class="sub">Upload a jobs CSV, assign ZIP codes to cities, then export city totals.</p>
+
+      <div class="panels-grid">
+        <section class="panel" id="dataPanel">
+          <h2>CSV Data</h2>
+          <div class="upload-row">
+            <input id="csvFile" type="file" accept=".csv,text/csv" />
+          </div>
+          <p id="status" class="status"></p>
+          <div class="hidden" id="mappingWrap">
+            <div class="mapping-head">
+              <h3>ZIP Revenue Mapping</h3>
+              <label class="sort-control" for="zipSortSelect">
+                Sort ZIPs
+                <select id="zipSortSelect">
+                  <option value="asc">Low to High</option>
+                  <option value="desc">High to Low</option>
+                </select>
+              </label>
+            </div>
+            <div class="total-row">
+              <strong>Total Revenue:</strong>
+              <span id="totalRevenue">$0.00</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ZIP Code</th>
+                    <th>Revenue</th>
+                    <th>City</th>
+                  </tr>
+                </thead>
+                <tbody id="zipBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="hidden" id="summaryWrap">
+            <h3>City Summary</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th>Revenue</th>
+                  </tr>
+                </thead>
+                <tbody id="cityBody"></tbody>
+              </table>
+            </div>
+            <div class="export-actions">
+              <label class="export-option" for="itemizedExport">
+                <input id="itemizedExport" type="checkbox" />
+                Itemized by City + ZIP (unchecked = City totals only)
+              </label>
+              <button id="exportBtn">Export CSV</button>
+              <button id="exportExcelBtn" type="button">Export Excel</button>
+              <button id="exportPdfBtn" type="button">Export PDF</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="cityPanel">
+          <h2>City List</h2>
+          <p class="panel-sub">Add cities, then choose them from ZIP dropdowns.</p>
+          <div class="city-add-row">
+            <button id="addCityBtn" type="button" class="plus-btn" aria-label="Add city">+</button>
+            <input id="newCityInput" class="hidden city-entry" type="text" placeholder="Type city name and press Enter" />
+          </div>
+          <div id="cityList" class="city-list"></div>
+        </section>
+      </div>
+    </main>
+
+  </body>
+</html>
